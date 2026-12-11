@@ -531,8 +531,14 @@ def save_to_json(videos, output_file):
         print(f"一時ファイル youtube_tmp.json の処理中に予期しないエラーが発生しました: {str(e)}")
         raise e
     
-    # 動画をupload_dateの降順でソート
-    videos.sort(key=lambda x: x.get('upload_date', ''), reverse=True)
+    # scheduleを先頭にし、各グループ内はupload_dateの降順でソート
+    videos.sort(
+        key=lambda x: (
+            'schedule' in (x.get('addAdditionalClass') or []),
+            x.get('upload_date', '')
+        ),
+        reverse=True
+    )
 
 
     # JSON形式でデータを構築
